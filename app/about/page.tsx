@@ -1,5 +1,15 @@
 import Image from "next/image"
 import Link from "next/link"
+import type { Metadata } from "next"
+
+export const metadata: Metadata = {
+  title: "Yazan Al Homsi | About Catalyst Wire",
+  description:
+    "Learn about Catalyst Wire and Yazan Al Homsi, a venture capitalist and financial strategist focused on capital markets intelligence, strategic advisory, and high-growth innovation.",
+  alternates: {
+    canonical: "/about",
+  },
+}
 
 export default function AboutPage() {
   return (

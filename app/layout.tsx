@@ -10,6 +10,7 @@ const _inter = Inter({ subsets: ["latin"] })
 const _playfairDisplay = Playfair_Display({ subsets: ["latin"] })
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://catalyst-wire.com"),
   title: "Catalyst Wire - Public Company Intelligence & Market Analysis",
   description: "Leading source for public company news, merchant banking insights, and capital markets intelligence.",
   generator: "v0.app",
