@@ -7,7 +7,7 @@ import { urlFor } from "@/lib/sanityImage"
 import { NewsSubscribeForm } from "@/components/news-subscribe-form"
 
 async function getArticles() {
-  const query = `*[_type == "article"] | order(publishedAt desc)[0...6]{
+  const query = `*[_type == "article"] | order(publishedAt desc)[0...7]{
     _id,
     title,
     'slug': slug.current,
