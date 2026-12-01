@@ -1,38 +1,16 @@
 import type { MetadataRoute } from "next"
 
-import { sanityClient } from "@/lib/sanity"
-
 const BASE_URL = "https://catalyst-wire.com"
 
-type SanityArticleSlug = {
-  slug: string
-  publishedAt?: string
-}
-
-async function getArticleSlugs(): Promise<SanityArticleSlug[]> {
-  return sanityClient.fetch(
-    `*[_type == "article" && defined(slug.current)] | order(publishedAt desc){
-      'slug': slug.current,
-      publishedAt
-    }`,
-  )
-}
-
-export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date()
 
-  const staticRoutes: MetadataRoute.Sitemap = [
+  return [
     {
       url: `${BASE_URL}/`,
       lastModified: now,
       changeFrequency: "weekly",
       priority: 1,
-    },
-    {
-      url: `${BASE_URL}/the-wire`,
-      lastModified: now,
-      changeFrequency: "daily",
-      priority: 0.8,
     },
     {
       url: `${BASE_URL}/about`,
@@ -71,17 +49,4 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.6,
     },
   ]
-
-  const articles = await getArticleSlugs()
-
-  const articleRoutes: MetadataRoute.Sitemap = articles
-    .filter((article) => article.slug)
-    .map((article) => ({
-      url: `${BASE_URL}/news/${article.slug}`,
-      lastModified: article.publishedAt ? new Date(article.publishedAt) : now,
-      changeFrequency: "monthly",
-      priority: 0.7,
-    }))
-
-  return [...staticRoutes, ...articleRoutes]
 }

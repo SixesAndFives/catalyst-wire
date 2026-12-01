@@ -47,11 +47,6 @@ export function Footer() {
             <h3 className="mb-4 text-sm font-semibold text-foreground">Company</h3>
             <ul className="space-y-2 text-sm">
               <li>
-                <Link href="/the-wire" className="text-muted-foreground hover:text-foreground transition-colors">
-                  The Wire
-                </Link>
-              </li>
-              <li>
                 <Link href="/about" className="text-muted-foreground hover:text-foreground transition-colors">
                   About Us
                 </Link>

@@ -7,8 +7,8 @@ export default function NotFound() {
     <div className="flex items-center justify-center px-4 py-24">
       <div className="text-center">
         <FileQuestion className="mx-auto h-24 w-24 text-muted-foreground mb-6" />
-        <h1 className="font-serif text-4xl font-bold text-foreground mb-4">Article Not Found</h1>
-        <p className="text-lg text-muted-foreground mb-8">The article you're looking for doesn't exist or has been removed.</p>
+        <h1 className="font-serif text-4xl font-bold text-foreground mb-4">Page Not Found</h1>
+        <p className="text-lg text-muted-foreground mb-8">The page you're looking for doesn't exist or has been removed.</p>
         <Link href="/">
           <Button size="lg">Return to Home</Button>
         </Link>
